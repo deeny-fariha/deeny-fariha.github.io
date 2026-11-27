@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Portfolio · Fariha Ferdous</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* ── IMAGE CARD ── */
+    .port-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1.5px solid #100000;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow .2s, transform .18s;
+      display: flex;
+      flex-direction: column;
+    }
+    .port-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-10px); }
+    .port-card-img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .port-card-img-placeholder { width: 100%; height: 130px; background: var(--navy-mid); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.3); font-size: .8rem; }
+    .port-card-body { padding: .75rem .9rem .6rem; flex: 1; display: flex; flex-direction: column; border-top: 1.5px solid #100000; }
+    .port-card-cat { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .25rem; color: #e10d38; }
+    .port-card-title { font-family: var(--font-serif); font-size: .92rem; color: var(--navy); font-weight: 500; line-height: 1.3; margin-bottom: .35rem; }
+    .port-card-desc { font-size: .78rem; color: var(--text-2); line-height: 1.5; flex: 1; }
+    .port-card-footer { padding: .45rem .9rem; border-top: 1px solid var(--border-soft); background: var(--surface-2); display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .port-card-hint { font-size: .68rem; color: var(--text-3); font-style: italic; }
+    .port-card-link {
+      display: inline-flex; align-items: center; gap: .2rem;
+      font-size: .65rem; font-weight: 600; color: #1e2db6;
+      text-decoration: none; padding: .14rem .4rem;
+      border: 1px solid #1e2db6; border-radius: 3px;
+      transition: background .15s, color .15s; line-height: 1.2;
+      white-space: nowrap;
+    }
+    .port-card-link:hover { background: #1e2db6; color: #fff; }
+    .port-card-footer-right { display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+
+    /* ── 4-column grid ── */
+    .portfolio-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+    }
+    @media (max-width: 1100px) { .portfolio-grid-4 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 760px)  { .portfolio-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px)  { .portfolio-grid-4 { grid-template-columns: 1fr; } }
+
+    /* ── MODAL ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 500; align-items: center; justify-content: center; padding: 1.5rem; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--surface); border-radius: var(--radius); max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.3); animation: modalIn .18s ease; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-header { position: relative; }
+    .modal-cover { width: 100%; max-height: 320px; object-fit: cover; display: block; border-radius: var(--radius) var(--radius) 0 0; }
+    .modal-close { position: absolute; top: .75rem; right: .75rem; background: rgba(0,0,0,.5); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+    .modal-close:hover { background: var(--accent); }
+    .modal-body { padding: 1.8rem 2rem 2rem; }
+    .modal-cat { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; color: #e10d38; }
+    .modal-title { font-family: var(--font-serif); font-size: 1.4rem; color: var(--navy); font-weight: 600; line-height: 1.3; margin-bottom: .7rem; }
+    .modal-links { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .modal-section-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 1.4rem 0 .5rem; }
+    .modal-text { font-size: .9rem; color: var(--text); line-height: 1.75; }
+    .modal-text p + p { margin-top: .75em; }
+    .modal-text ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; margin-top: .4rem; }
+    .modal-text ul li { padding-left: 1.1em; position: relative; font-size: .88rem; line-height: 1.6; }
+    .modal-text ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; top: .08em; }
+    .modal-img { width: 100%; border-radius: 4px; margin: 1rem 0; border: 1px solid var(--border); }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1.2rem; }
+    @media (max-width: 600px) { .modal-body { padding: 1.2rem 1.2rem 1.5rem; } .modal-title { font-size: 1.15rem; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Fariha Ferdous</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="publications.html">Publications</a>
+    <a href="experience.html">Experience</a>
+    <a href="education.html">Education</a>
+    <a href="portfolio.html" class="active" aria-current="page">Portfolio</a>
+    <a href="cv.html">CV</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="wide-wrap">
+<h1 class="sec-title" style="text-align:center">Research Portfolio</h1>
+<div class="portfolio-grid-4">
+<button type="button" class="port-card" style="text-align:left;font:inherit;padding:0" data-project="project-0"><span class="port-card-body"><span class="port-card-cat">Hydrologic modeling</span><strong class="port-card-title">Stream temperature in the Chesapeake Bay watershed</strong><span class="port-card-desc">I linked stream monitoring stations to their upstream watersheds and compared air and water temperature records.</span></span><span class="port-card-footer"><span class="port-card-hint">Details ↗</span></span></button>
+<button type="button" class="port-card" style="text-align:left;font:inherit;padding:0" data-project="project-1"><span class="port-card-body"><span class="port-card-cat">Flood forecasting</span><strong class="port-card-title">Early warnings in northern Bangladesh</strong><span class="port-card-desc">At RIMES, I translated river levels and MIKE 11 model output into local flood forecast bulletins.</span></span><span class="port-card-footer"><span class="port-card-hint">Details ↗</span></span></button>
+<button type="button" class="port-card" style="text-align:left;font:inherit;padding:0" data-project="project-2"><span class="port-card-body"><span class="port-card-cat">Geotechnical engineering</span><strong class="port-card-title">Ground investigations for infrastructure</strong><span class="port-card-desc">I interpreted borehole records and soil tests for transport, port, and water supply projects in Bangladesh.</span></span><span class="port-card-footer"><span class="port-card-hint">Details ↗</span></span></button>
+<button type="button" class="port-card" style="text-align:left;font:inherit;padding:0" data-project="project-3"><span class="port-card-body"><span class="port-card-cat">Undergraduate research</span><strong class="port-card-title">Climate change and pavement</strong><span class="port-card-desc">My civil engineering thesis at MIST examined climate change effects on a typical pavement section.</span></span><span class="port-card-footer"><span class="port-card-hint">Details ↗</span></span></button></div>
+<dialog class="modal" style="margin:auto;border:0;padding:0" id="project-0" aria-labelledby="title-0"><div class="modal-header"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form></div><div class="modal-body"><p class="modal-cat">Hydrologic modeling</p><h2 class="modal-title" id="title-0">Stream temperature in the Chesapeake Bay watershed</h2><div class="modal-text"><p>I linked stream monitoring stations to their upstream watersheds and compared air and water temperature records.</p><p>Using Random Forest, XGBoost, and LSTM models, I examined how runoff, canopy cover, wetlands, and other watershed characteristics relate to stream temperature and thermal sensitivity.</p></div></div></dialog>
+<dialog class="modal" style="margin:auto;border:0;padding:0" id="project-1" aria-labelledby="title-1"><div class="modal-header"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form></div><div class="modal-body"><p class="modal-cat">Flood forecasting</p><h2 class="modal-title" id="title-1">Early warnings in northern Bangladesh</h2><div class="modal-text"><p>At RIMES, I translated river levels and MIKE 11 model output into local flood forecast bulletins.</p><p>Through surveys, interviews, and focus groups, I documented how residents received warnings. I also mapped flood vulnerability and trained local stakeholders in reading and maintaining water gauges.</p></div></div></dialog>
+<dialog class="modal" style="margin:auto;border:0;padding:0" id="project-2" aria-labelledby="title-2"><div class="modal-header"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form></div><div class="modal-body"><p class="modal-cat">Geotechnical engineering</p><h2 class="modal-title" id="title-2">Ground investigations for infrastructure</h2><div class="modal-text"><p>I interpreted borehole records and soil tests for transport, port, and water supply projects in Bangladesh.</p><p>At Prosoil Foundation Consultant, I reviewed consolidation and triaxial test results and prepared investigation reports for projects including the northern route of Dhaka MRT Line 5 and Matarbari Port.</p></div></div></dialog>
+<dialog class="modal" style="margin:auto;border:0;padding:0" id="project-3" aria-labelledby="title-3"><div class="modal-header"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form></div><div class="modal-body"><p class="modal-cat">Undergraduate research</p><h2 class="modal-title" id="title-3">Climate change and pavement</h2><div class="modal-text"><p>My civil engineering thesis at MIST examined climate change effects on a typical pavement section.</p><p>This work became my first-author paper at ICCESD 2022.</p></div></div></dialog>
+<script>
+  document.querySelectorAll('[data-project]').forEach(button => {
+    button.addEventListener('click', () => document.getElementById(button.dataset.project).showModal());
+  });
+</script>
+</main>
+
+<footer>
+  &copy; 2026 Fariha Ferdous &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/fariha-ferdous-deeny/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:deenyfariha@gmail.com">Email</a>
+</footer>
+<script>
+  const menu = document.getElementById('navToggle');
+  menu.addEventListener('click', () => {
+    const open = document.getElementById('navLinks').classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publications · Fariha Ferdous</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Fariha Ferdous</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="publications.html" class="active" aria-current="page">Publications</a>
+    <a href="experience.html">Experience</a>
+    <a href="education.html">Education</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="cv.html">CV</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="page-wrap">
+<h1 class="sec-title" style="text-align:center">Publications</h1>
+<article class="pub-card"><h2 class="pub-title">Predicting Stream Temperature Across the Chesapeake Bay Watershed Using a Deep-learning Model: Environmental and Vegetative Factors</h2></article>
+<article class="pub-card"><h2 class="pub-title">Baseline Assessment of Local Flood Early Warning and Dissemination System</h2></article>
+<article class="pub-card"><h2 class="pub-title">A Study of Climate Change Effects on a Typical Pavement Section</h2><p class="pub-meta"><span class="pub-venue">ICCESD 2022</span> · First author</p></article>
+<article class="pub-card"><h2 class="pub-title">Geospatial Exploration of Planform of the Ganges River of Bangladesh</h2></article>
+<article class="pub-card"><h2 class="pub-title">A Framework for Community-Level Disaster Resilience Index</h2></article>
+</main>
+
+<footer>
+  &copy; 2026 Fariha Ferdous &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/fariha-ferdous-deeny/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:deenyfariha@gmail.com">Email</a>
+</footer>
+<script>
+  const menu = document.getElementById('navToggle');
+  menu.addEventListener('click', () => {
+    const open = document.getElementById('navLinks').classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+</script>
+</body>
+</html>

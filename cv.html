@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV · Fariha Ferdous</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Fariha Ferdous</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="publications.html">Publications</a>
+    <a href="experience.html">Experience</a>
+    <a href="education.html">Education</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="cv.html" class="active" aria-current="page">CV</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="page-wrap">
+<h1 class="sec-title" style="text-align:left">CV</h1>
+<a class="btn btn-dark" href="assets/fariha-ferdous-cv.pdf" download>Download CV (PDF)</a>
+<iframe title="Fariha Ferdous’s CV" src="assets/fariha-ferdous-cv.pdf" width="100%" height="950" style="border:none;margin-top:2rem;border-radius:var(--radius);box-shadow:var(--shadow-lg);"></iframe>
+</main>
+
+<footer>
+  &copy; 2026 Fariha Ferdous &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/fariha-ferdous-deeny/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:deenyfariha@gmail.com">Email</a>
+</footer>
+<script>
+  const menu = document.getElementById('navToggle');
+  menu.addEventListener('click', () => {
+    const open = document.getElementById('navLinks').classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civil and Environmental Engineering · Fariha Ferdous</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* ── Layout shell ── */
+    .layout-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+   /* ── Sidebar ── */
+    .sidebar {
+      width: 280px;
+      min-width: 220px;
+      position: sticky;
+      top: 5rem;           /* clears the nav bar */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.8rem 1.2rem;
+      background: #fefefe;
+      border: 0.5px solid #1a1a1a;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.10);
+    }
+
+    .sidebar-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border, #e5e7eb);
+    }
+
+    .sidebar-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .sidebar-role {
+      font-size: .9rem;
+      color: var(--muted, #151517);
+      text-align: center;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .sidebar-divider {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--border, #e5e7eb);
+      margin: .2rem 0;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      width: 100%;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .9rem;
+      color: var(--fg, #111);
+      text-decoration: none;
+      padding: .35rem .5rem;
+      border-radius: 6px;
+      transition: background .15s;
+      word-break: break-all;
+    }
+
+    .sidebar-link:hover { background: var(--hover-bg, #f3f4f6); }
+
+    .sidebar-link svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .sidebar-btns {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      width: 100%;
+    }
+
+    .sidebar-btns .btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      font-size: .8rem;
+      padding: .45rem .75rem;
+    }
+
+    /* ── Main content ── */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* remove old hero section styles that conflict */
+    .hero { display: none !important; }
+
+    /* ── Banner ── */
+    .banner {
+      width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    /* ── Responsive: collapse to stacked on small screens ── */
+    @media (max-width: 720px) {
+      .layout-wrap {
+        flex-direction: column;
+        align-items: center;
+      }
+      .sidebar {
+        position: static;
+        width: 100%;
+        max-width: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">Fariha Ferdous</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="active" aria-current="page">Home</a>
+    <a href="publications.html">Publications</a>
+    <a href="experience.html">Experience</a>
+    <a href="education.html">Education</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="cv.html">CV</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+
+<div class="layout-wrap">
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-photo" aria-hidden="true" style="display:grid;place-items:center;background:var(--surface-2);color:var(--navy);font-size:3rem;">FF</div>
+
+    <p class="sidebar-name">Fariha Ferdous</p>
+
+    <p class="sidebar-role">
+      Graduate Research Assistant<br/>
+      Penn State University<br/>
+      <span style="display:block; margin-top:.25rem;">Civil and Environmental Engineering</span>
+      <span style="display:block; margin-top:1rem; font-weight:700; color:#cf5411;">Hydrology | Flood Forecasting | Machine Learning</span>
+    </p>
+
+    <hr class="sidebar-divider"/>
+ 
+    <div class="sidebar-links" style="gap:.05rem; align-items:center;">
+      <a class="sidebar-link" href="mailto:deenyfariha@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        deenyfariha@gmail.com
+      </a>
+      <span class="sidebar-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+        Pittsburgh, PA
+      </span>
+    </div>
+
+    <hr class="sidebar-divider"/>
+
+    <div class="sidebar-btns">
+      <a class="btn btn-dark" href="https://www.linkedin.com/in/fariha-ferdous-deeny/" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.24 2.36 4.24 5.43v6.31zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      
+      
+      <a class="btn btn-ghost" href="cv.html">CV ↗</a>
+    </div>
+  </aside>
+
+  <!-- ══════════════ MAIN CONTENT ══════════════ -->
+  <main class="main-content">
+
+    <!-- ABOUT -->
+    <section style="margin-bottom:0; margin-top:0; padding-bottom:1rem; border-bottom:1px solid var(--border);">
+      <center><p class="sec-label" style="font-size:1rem;">WELCOME TO MY WEBSITE!</p></center>
+      <div class="about-text" style="text-align:justify;"><p>I’m a <strong>graduate research assistant at Penn State</strong> studying how streams in the Chesapeake Bay watershed respond to changes in air temperature. I work with temperature records from monitoring stations and maps of the land upstream to understand why some streams warm more readily than others.</p>
+<p>For my master’s research in <strong>civil and environmental engineering</strong>, I use Python and R to bring together stream observations, weather records, and watershed boundaries. I use regression and machine learning to examine the roles of runoff, elevation, tree canopy, wetlands, and roads. My <a href="portfolio.html">portfolio</a> describes this work and my earlier engineering projects.</p>
+<p>Before Penn State, I prepared flood forecasts for northern Bangladesh at <strong>RIMES</strong>. Alongside the modeling work, I spoke with residents and local officials about how warnings reached their communities and trained local stakeholders to monitor river gauges. Earlier, as a geotechnical engineer, I interpreted borehole logs and soil tests for transportation and water infrastructure projects.</p>
+<p>I earned my bachelor’s degree in civil engineering at the <strong>Military Institute of Science and Technology</strong> in Bangladesh. My undergraduate thesis examined how climate change affects pavement. Outside engineering, I enjoy writing, reading, and traveling.</p></div>
+    </section>
+
+    <!-- NEWS -->
+    <section>
+      <center><p class="sec-label" style="font-size:1rem;">News</p></center>
+      <ul class="news-list" style="margin-top:.8rem;">
+<li class="news-item"><span class="news-date">Jan 2025</span><span class="news-text">Started teaching as a graduate assistant for Penn State’s Environmental Engineering Capstone Design course.</span></li>
+<li class="news-item"><span class="news-date">Aug 2024</span><span class="news-text">Began my master’s program and graduate research assistantship at Penn State.</span></li>
+<li class="news-item"><span class="news-date">May 2024</span><span class="news-text">Joined the Chesapeake Summer Water Institute as a fellow.</span></li>
+<li class="news-item"><span class="news-date">2022</span><span class="news-text">Published my first-author paper on climate change and pavement at ICCESD.</span></li></ul>
+    </section>
+
+  </main>
+</div><!-- end layout-wrap -->
+
+
+<footer>
+  &copy; 2026 Fariha Ferdous &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/fariha-ferdous-deeny/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:deenyfariha@gmail.com">Email</a>
+</footer>
+<script>
+  const menu = document.getElementById('navToggle');
+  menu.addEventListener('click', () => {
+    const open = document.getElementById('navLinks').classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+</script>
+</body>
+</html>

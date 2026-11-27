@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience · Fariha Ferdous</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Fariha Ferdous</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="publications.html">Publications</a>
+    <a href="experience.html" class="active" aria-current="page">Experience</a>
+    <a href="education.html">Education</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="cv.html">CV</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="page-wrap">
+<h1 class="sec-title" style="text-align:center">Experience</h1>
+<h2 class="sec-divider">Research and teaching</h2>
+<div class="exp-item"><div><p class="exp-role">Graduate Research Assistant</p><p class="exp-org">Penn State University</p></div><div><p class="exp-date">Aug 2024 – Present</p></div><ul class="exp-bullets"><li>Model stream temperature and thermal sensitivity in the Chesapeake Bay watershed using station records, climate data, GIS, and machine learning.</li></ul></div>
+<div class="exp-item"><div><p class="exp-role">Graduate Teaching Assistant</p><p class="exp-org">Penn State University</p></div><div><p class="exp-date">Jan – May 2025</p></div><ul class="exp-bullets"><li>Guided environmental engineering capstone teams through acid mine drainage treatment design, cost estimation, and technical reporting.</li></ul></div>
+<div class="exp-item"><div><p class="exp-role">Chesapeake Summer Water Institute Fellow</p><p class="exp-org">Penn State Research</p></div><div><p class="exp-date">May – Jul 2024</p></div></div>
+<h2 class="sec-divider">Engineering and community engagement</h2>
+<div class="exp-item"><div><p class="exp-role">Water Resources Engineer</p><p class="exp-org">RIMES · Dhaka, Bangladesh</p></div><div><p class="exp-date">Nov 2021 – Nov 2022</p></div><ul class="exp-bullets"><li>Prepared one- to ten-day flood forecast bulletins using MIKE 11. Mapped vulnerability across three districts and trained local stakeholders in water-gauge monitoring.</li></ul></div>
+<div class="exp-item"><div><p class="exp-role">Corporate Communications Officer</p><p class="exp-org">Government of Bangladesh · Dhaka</p></div><div><p class="exp-date">Nov 2021 – Oct 2022</p></div><ul class="exp-bullets"><li>Conducted interviews, household surveys, and focus groups on flood warnings and evacuation in Gaibandha, Jamalpur, and Kurigram.</li></ul></div>
+<div class="exp-item"><div><p class="exp-role">Geotechnical Engineer</p><p class="exp-org">Prosoil Foundation Consultant</p></div><div><p class="exp-date">Jan – Oct 2021</p></div><ul class="exp-bullets"><li>Interpreted borehole logs and soil test results for projects including Dhaka Mass Rapid Transit Line 5 and Matarbari Port.</li></ul></div>
+<div class="exp-item"><div><p class="exp-role">Intern</p><p class="exp-org">Center for Environmental and Geographic Information Services · Dhaka</p></div><div><p class="exp-date">Nov – Dec 2018</p></div><ul class="exp-bullets"><li>Trained in water resources planning, river morphology, environmental assessment, GIS, and remote sensing.</li></ul></div>
+<h2 class="sec-divider">Writing and education</h2>
+<div class="exp-item"><div><p class="exp-role">Contributing Writer</p><p class="exp-org">Thrive Global</p></div><div><p class="exp-date">Jul 2020 – Apr 2021</p></div></div>
+<div class="exp-item"><div><p class="exp-role">Content Writer</p><p class="exp-org">Go Coffeely</p></div><div><p class="exp-date">Jul – Sep 2020</p></div><ul class="exp-bullets"><li>Researched and wrote guides to brewing methods, beans, grinders, and coffee makers.</li></ul></div>
+<div class="exp-item"><div><p class="exp-role">Teaching Assistant</p><p class="exp-org">Aid Academy · Dhaka</p></div><div><p class="exp-date">Feb – Dec 2016</p></div><ul class="exp-bullets"><li>Developed physics and chemistry materials and supported students preparing for medical and engineering admissions.</li></ul></div>
+</main>
+
+<footer>
+  &copy; 2026 Fariha Ferdous &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/fariha-ferdous-deeny/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:deenyfariha@gmail.com">Email</a>
+</footer>
+<script>
+  const menu = document.getElementById('navToggle');
+  menu.addEventListener('click', () => {
+    const open = document.getElementById('navLinks').classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+</script>
+</body>
+</html>
